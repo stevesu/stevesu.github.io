@@ -21,11 +21,12 @@ sitemap:
 
 				<!-- Intro -->
 					<div id="intro">
-					<h1>Welcome to Steven Su's site</h1>
+					<h1>Steven Su</h1>
+					<p>Site Reliability Engineer · Sydney, Australia</p>
 						<header>
 						<br /><br />
 							<h2>Dreams</h2>
-								<sub><i>- by Langston Hughes (1902-1967)</i><br /></sub>
+								<sub><i>Langston Hughes (1902–1967)</i><br /></sub>
 							<br />
 						<p><i>
 							Hold fast to dreams<br />
@@ -45,7 +46,7 @@ sitemap:
 
 				<!-- Header -->
 					<header id="header">
-						<a href="{{ "/" | absolute_url }}" class="logo">{{site.title}}</a>
+						<a href="{{ "/" | prepend: site.baseurl }}" class="logo">{{site.title}}</a>
 					</header>
 
 				<!-- Nav -->
@@ -60,56 +61,42 @@ sitemap:
 						<!-- Featured Post -->
 							<article class="post featured">
 								<header class="major">
-									<h3>G'day, I'm Steven</h3>
+								<h2>G'day, I'm Steven</h2>
 								</header>
-								<p>I'm a SRE engineer based in Sydney, Australia. 
-									Passionate about technologies and delivering innovation that leads to impact. 
-									To me science is our magic that we can use to change the world, the power is on our hand to make it better not worse -
-									<i>"This world is but a canvas to our imagination!"<sub> - by Henry David Thoreau</sub></i>
-									<a href="#" class="image main"><img src="{{ "/images/SeaSunRise.jpg" | absolute_url }}" alt="" /></a>
-									I have master degree of System Engneering and 
-									bachelar degress of Electronic and Information Engeering. <br />
-									I'm: <br />
-									➣	Certified Kubernetes Administrator<br />
-									➣	Certified Openstack Administrator<br />
-									➣	Certified VMware Certified Professional - Data Center Virtualization<br />
-									➣	Certified Application Developer – IBM Cloud Platform<br />
-									➣	Certified Solutions Specialist – IBM Rational Team Concert<br />
-									➣	Certified IBM DB2 Administrator<br />
-								</p>
+								<p>I'm a site reliability engineer based in Sydney, Australia. I enjoy working with technology to build reliable systems and deliver useful change.</p>
+								<div class="image main"><img src="{{ '/images/SeaSunRise.jpg' | prepend: site.baseurl }}" alt="Sunrise over the sea" /></div>
+								<p>I hold a master's degree in systems engineering and bachelor's degrees in electronic and information engineering. My certifications include Kubernetes, OpenStack, VMware, IBM Cloud, Rational Team Concert, and DB2.</p>
+								<p><i>“This world is but a canvas to our imagination.”</i> <sub>— Henry David Thoreau</sub></p>
 							</article>
 
 						<!-- Posts -->
 							<section class="posts">
                 {% for post in site.posts limit:3 %}
-                {% assign mod3 = forloop.index | modulo: 3 %}
-  								<article>
-  									<header>
-  										<span class="date">{{ post.date | date_to_string }}</span>
-  										<h2><a href="{{ post.url | absolute_url }}">{{ post.title }}</a></h2>
-  									</header>
-  									<a href="{{ post.url | absolute_url }}" class="image fit"><img src="{{ post.image | absolute_url }}" alt="" /></a>
-  									<p>{{ post.excerpt }}</p>
-  									<ul class="actions">
-  										<li><a href="{{ post.url | absolute_url }}" class="button">Full Story</a></li>
-  									</ul>
-  								</article>
-                  {% if mod3 == 0 %}
-                  <article>
-  									<header>
-  										<h2><a href="#">Sponsored</a></h2>
-  									</header>
-
-  								</article>
-                  {% endif %}
+								<article>
+									<header>
+										<span class="date">{{ post.date | date_to_string }}</span>
+										<h2><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a></h2>
+									</header>
+									{% if post.image %}<a href="{{ post.url | prepend: site.baseurl }}" class="image fit"><img src="{{ post.image | prepend: site.baseurl }}" alt="" /></a>{% endif %}
+									<p>{{ post.excerpt }}</p>
+									<ul class="actions">
+										<li><a href="{{ post.url | prepend: site.baseurl }}" class="button">Full Story</a></li>
+									</ul>
+								</article>
                 {% endfor %}
+                {% if site.posts.size == 0 %}
+                  <article class="post">
+                    <header><h2>Notes and stories</h2></header>
+                    <p>There are no posts here yet. Check back later, or learn more <a href="{{ "/about/" | prepend: site.baseurl }}">about this site</a>.</p>
+                  </article>
+                {% endif %}
 
 							</section>
 
 						<!-- Footer -->
 							<footer>
                 <ul class="actions">
-                  <li><a href="{{ "/blog/" | absolute_url }}" class="button">Our Blog</a></li>
+                  <li><a href="{{ "/blog/" | prepend: site.baseurl }}" class="button">Our Blog</a></li>
                 </ul>
 							</footer>
 

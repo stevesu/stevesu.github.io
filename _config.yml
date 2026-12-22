@@ -3,14 +3,14 @@ title:              Steven Su
 bio:                'Jekyll version of the Massively theme by HTML5UP'
 description:        "Steven Su's website"
 locale:             en_US
-baseurl: "/" # the subpath of your site, e.g. /blog
-url: "https://steven.su" # the base hostname & protocol for your site
+baseurl: "" # user sites are served from the domain root
+url: "https://stevesu.github.io" # GitHub Pages user site
 
 # Comments
 disqus_shortname:   default
 
 # Social
-analytics-id:       "default"
+analytics-id:       ""
 twitter:            suxm
 facebook:           steven.su.5667
 instagram:          stevsuxm

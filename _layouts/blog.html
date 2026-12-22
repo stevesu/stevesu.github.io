@@ -17,7 +17,7 @@
 
 				<!-- Header -->
 				<header id="header">
-					<a href="{{ "/" | absolute_url }}" class="logo">{{site.title}}</a>
+					<a href="{{ "/" | prepend: site.baseurl }}" class="logo">{{site.title}}</a>
 				</header>
 
 
@@ -33,7 +33,7 @@
 
           <article class="post featured">
             <header class="major">
-              <h2><a href="#">Magic</a></h2>
+              <h2>Magic</h2>
               <sub>by Grace V. Tidrow</sub>
 						<p>
 							<br />
@@ -53,34 +53,31 @@
 							And soon I'll go away,<br />
 							But the magic that you taught me<br />
 							Will go with me every day. <br /><br />
-							<b>Blogs are really pretty awesome things. For one, let's continually strives to capture the magical in the everyday!</b>
+											<b>Let's keep noticing the remarkable in everyday life.</b>
 						</p>
 					</header>
 			</article>
 					<!-- Post -->
 					<section class="posts">
 						{% for post in site.posts %}
-						{% assign mod3 = forloop.index | modulo: 3 %}
 							<article>
 								<header>
 									<span class="date">{{ post.date | date_to_string }}</span>
-									<h2><a href="{{ post.url | absolute_url }}">{{ post.title }}</a></h2>
+									<h2><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a></h2>
 								</header>
-								<a href="{{ post.url | absolute_url }}" class="image fit"><img src="{{ post.image | absolute_url }}" alt="" /></a>
+								{% if post.image %}<a href="{{ post.url | prepend: site.baseurl }}" class="image fit"><img src="{{ post.image | prepend: site.baseurl }}" alt="" /></a>{% endif %}
 								<p>{{ post.excerpt }}</p>
 								<ul class="actions">
-									<li><a href="{{ post.url | absolute_url }}" class="button">Full Story</a></li>
+									<li><a href="{{ post.url | prepend: site.baseurl }}" class="button">Full Story</a></li>
 								</ul>
 							</article>
-							{% if mod3 == 0 %}
-							<article>
-								<header>
-									<h2><a href="#">Sponsored</a></h2>
-								</header>
-
-							</article>
-							{% endif %}
 						{% endfor %}
+						{% if site.posts.size == 0 %}
+						<article class="post">
+							<header><h2>No posts yet</h2></header>
+							<p>There are no articles here yet. In the meantime, <a href="{{ "/about/" | prepend: site.baseurl }}">learn about this site</a>.</p>
+						</article>
+						{% endif %}
 
 					</section>
 
